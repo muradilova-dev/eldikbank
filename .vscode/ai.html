@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElBank — AI Жардамчы</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><!-- такой же --></header>
+
+<div class="container" style="margin-top:120px;">
+  <a href="index.html" class="back-link">← Башкы бет</a>
+  <h1 class="page-title">AI Жардамчы</h1>
+
+  <div class="chat-box">
+    <div class="chat-bubble ai">
+      <div id="typing1"></div>
+    </div>
+    <div class="chat-bubble ai" style="margin-top:20px;">
+      <div id="typing2"></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+function typeWriter(element, text, i = 0) {
+  if (i < text.length) {
+    element.textContent += text.charAt(i);
+    setTimeout(() => typeWriter(element, text, i + 1), 50);
+  }
+}
+setTimeout(() => typeWriter(document.getElementById('typing1'), "Салам! Мен ElBankтын AI жардамчысымын"), 800);
+setTimeout(() => typeWriter(document.getElementById('typing2'), "Кредит, карыз же FriendScore боюнча жардам керекпи?"), 3000);
+</script>
+</body>
+</html>

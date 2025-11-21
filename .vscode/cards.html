@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElBank — Карты</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    .cards-page { margin-top: 120px; text-align: center; padding: 60px 0; background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%); min-height: 100vh; }
+    .cards-title { font-size: 64px; font-weight: 900; color: #004B87; margin-bottom: 20px; }
+    .cards-subtitle { font-size: 26px; opacity: 0.85; margin-bottom: 80px; }
+
+    .cards-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      justify-content: center;
+      perspective: 2000px;
+    }
+
+    .premium-card {
+      width: 400px;
+      height: 250px;
+      border-radius: 24px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+    .premium-card:hover {
+      transform: translateY(-30px) rotateX(10deg) rotateY(15deg);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.35);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%; height: 100%;
+      border-radius: 24px;
+      padding: 32px;
+      color: white;
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .card-front { background: linear-gradient(135deg, var(--g1), var(--g2)); }
+    .card-back { background: #1a1a2e; transform: rotateY(180deg); }
+
+    .card-shine {
+      position: absolute;
+      top: -100%; left: -100%;
+      width: 200%; height: 200%;
+      background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      transform: rotate(30deg);
+      transition: all 1.5s;
+    }
+    .premium-card:hover .card-shine { top: -50%; left: -50%; }
+
+    .card-logo-big { font-size: 48px; font-weight: 900; letter-spacing: 3px; }
+    .card-number { font-size: 26px; letter-spacing: 6px; margin: 30px 0; font-family: 'Courier New', monospace; }
+    .card-name { font-size: 22px; text-transform: uppercase; letter-spacing: 2px; }
+    .card-expiry { font-size: 18px; opacity: 0.9; }
+
+    .virtual-card {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .virtual-card i { font-size: 80px; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+<header><!-- твой обычный хедер --></header>
+
+<div class="container cards-page">
+  <a href="index.html" class="back-link">← Башкы бет</a>
+  <h1 class="cards-title">Карты ElBank</h1>
+  <p class="cards-subtitle">Тандоо сиздики — дизайн, кэшбэк, статус</p>
+
+  <div class="cards-wrapper">
+
+    <!-- Элкарт Premium -->
+    <div class="premium-card" style="--g1:#00A65A; --g2:#004B24;">
+      <div class="card-face card-front">
+        <div class="card-shine"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="card-logo-big">Элкарт</div>
+          <div style="width:60px; height:50px; background:linear-gradient(135deg,#ffd700,#b8860b); border-radius:10px;"></div>
+        </div>
+        <div class="card-number">4581 •••• •••• 7890</div>
+        <div style="display:flex; justify-content:space-between; align-items:end;">
+          <div>
+            <div style="font-size:14px; opacity:0.9;">Карта ээси</div>
+            <div class="card-name">АЙЖАН М.</div>
+          </div>
+          <div class="card-expiry">12/28</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visa Infinite -->
+    <div class="premium-card" style="--g1:#1e40af; --g2:#0ea5e9;">
+      <div class="card-face card-front">
+        <div class="card-shine"></div>
+        <div style="display:flex; justify-content:space-between;">
+          <div class="card-logo-big">VISA</div>
+          <div style="font-size:60px; color:#ffd700;">∞</div>
+        </div>
+        <div class="card-number">4923 •••• •••• 4567</div>
+        <div style="display:flex; justify-content:space-between; align-items:end;">
+          <div class="card-name">AYZHAN M.</div>
+          <div class="card-expiry">09/29</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Виртуальная -->
+    <div class="premium-card virtual-card">
+      <div class="card-face card-front">
+        <i class="fas fa-mobile-alt"></i>
+        <h3 style="font-size:32px; margin:20px 0;">Виртуальная карта</h3>
+        <p style="font-size:20px; opacity:0.9;">1 мүнөттө чыгарат</p>
+        <button style="margin-top:30px; padding:16px 44px; background:rgba(255,255,255,0.25); border:2px solid white; color:white; border-radius:50px; font-size:20px; cursor:pointer;">
+          Чыгаруу →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

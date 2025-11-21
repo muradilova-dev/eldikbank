@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElBank — Доско каряз</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <style>
+    .p2p-page { margin-top: 140px; text-align: center; }
+    .p2p-title { font-size: 52px; color: #004B87; margin-bottom: 16px; }
+    .p2p-subtitle { font-size: 24px; opacity: 0.85; margin-bottom: 50px; }
+
+    .p2p-form {
+      max-width: 460px;
+      margin: 0 auto 50px;
+      background: white;
+      padding: 40px;
+      border-radius: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+    .p2p-input {
+      width: 100%;
+      padding: 18px 20px;
+      margin: 16px 0;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      font-size: 20px;
+      transition: all 0.3s;
+    }
+    .p2p-input:focus {
+      outline: none;
+      border-color: #00A65A;
+      box-shadow: 0 0 0 4px rgba(0,166,90,0.15);
+    }
+    #generateBtn {
+      width: 100%;
+      padding: 20px;
+      background: linear-gradient(135deg, #00A65A, #007041);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    #generateBtn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0,166,90,0.4); }
+
+    #qrcode {
+      margin: 60px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      max-width: 360px;
+      display: none;
+    }
+
+    .guarantee-box {
+      background: linear-gradient(135deg, #004B87, #0066aa);
+      color: white;
+      padding: 40px;
+      border-radius: 28px;
+      max-width: 700px;
+      margin: 80px auto;
+      box-shadow: 0 20px 60px rgba(0,75,135,0.3);
+    }
+    .guarantee-box i {
+      font-size: 80px;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+    .guarantee-box h3 { font-size: 32px; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">EB</div><span>ElBank</span></a>
+      <div class="controls">
+        <button onclick="toggleTheme()" id="themeBtn">Moon</button>
+        <button onclick="toggleLang()" id="langBtn">РУ</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container p2p-page">
+  <a href="index.html" class="back-link">← Башкы бет</a>
+  <h1 class="p2p-title">Доско каряз</h1>
+  <p class="p2p-subtitle">Банк 100% кепилдик берет — акча сөзсүз кайтат</p>
+
+  <!-- Форма -->
+  <div class="p2p-form">
+    <input type="text" id="friendName" class="p2p-input" placeholder="Досуңуздун аты-жөнү">
+    <input type="number" id="amount" class="p2p-input" value="25000" placeholder="Сумма (сом)">
+    <button id="generateBtn">QR-договор түзүү →</button>
+  </div>
+
+  <!-- QR-код -->
+  <div id="qrcode"></div>
+
+  <!-- Гарантия банка -->
+  <div class="guarantee-box">
+    <i class="fas fa-shield-alt"></i>
+    <h3>Банк — толук кепилдик берет</h3>
+    <p style="font-size:20px; opacity:0.95;">
+      Эгер досуңуз акчаны кайтарбаса — биз өзүбүз төлөп беребиз.<br>
+      Сизге эч кандай тобокел жок.
+    </p>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+document.getElementById('generateBtn').onclick = function() {
+  const name = document.getElementById('friendName').value.trim() || 'Досу';
+  const sum = document.getElementById('amount').value;
+
+  const text = `ElBank Доско каряз\nЗаёмщик: ${name}\nСумма: ${sum} сом\nКайтаруу мөөнөтү: 30 күн\nБанк — 100% гарант\nДата: ${new Date().toLocaleDateString('ky-KG')}`;
+
+  const qrDiv = document.getElementById('qrcode');
+  qrDiv.style.display = 'block';
+  qrDiv.innerHTML = '<p style="margin-bottom:20px; font-size:20px; color:#004B87;">Договоруңуз даяр!</p>';
+  
+  new QRCode(qrDiv, {
+    text: text,
+    width: 320,
+    height: 320,
+    colorDark: "#004B87",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  qrDiv.scrollIntoView({ behavior: 'smooth' });
+};
+</script>
+</body>
+</html>

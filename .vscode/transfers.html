@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElBank 2026 — Переводы</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="container">
+    <h1 class="logo">ElBank 2026</h1>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="credit.html">Кредиты</a>
+      <a href="p2p.html">P2P</a>
+      <a href="deposit.html">Депозиты</a>
+      <a href="cards.html">Карты</a>
+      <a href="friend.html">FriendScore</a>
+      <a href="ai.html">AI</a>
+      <a href="transfers.html">Переводы</a>
+      <a href="profile.html">Профиль</a>
+      <a href="about.html">О банке</a>
+    </nav>
+  </div>
+</header>
+
+<section class="container" style="padding:60px 0; max-width:500px; margin:auto;">
+  <h2>Переводы</h2>
+  <input type="text" id="transfer-dest" placeholder="Получатель">
+  <input type="number" id="transfer-amount" placeholder="Сумма">
+  <select id="transfer-type">
+    <option value="Телефон">Телефон</option>
+    <option value="QR">QR</option>
+    <option value="Карта">Карта</option>
+  </select>
+  <button id="transfer-btn">Отправить</button>
+  <ul id="transfer-history" style="margin-top:20px;"></ul>
+</section>
+
+<footer>
+  <p>ElBank 2026 © Все права защищены</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

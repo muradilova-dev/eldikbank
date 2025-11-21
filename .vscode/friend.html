@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElBank — FriendScore</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    .fs-page { margin-top: 140px; text-align: center; padding: 40px 0; }
+    .fs-title { font-size: 64px; font-weight: 900; color: #004B87; margin-bottom: 16px; }
+    .fs-subtitle { font-size: 28px; opacity: 0.85; margin-bottom: 60px; }
+
+    .fs-main-circle {
+      width: 380px;
+      height: 380px;
+      margin: 0 auto 60px;
+      position: relative;
+      filter: drop-shadow(0 20px 60px rgba(0,166,90,0.3));
+    }
+    .fs-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .fs-track { stroke: #e2e8f0; stroke-width: 32; fill: none; }
+    .fs-progress {
+      stroke: url(#gradient);
+      stroke-width: 32;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 1130;
+      stroke-dashoffset: 1130;
+      transition: stroke-dashoffset 2.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fs-score {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 96px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #00A65A, #007041);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .fs-label {
+      position: absolute;
+      bottom: 30px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 24px;
+      font-weight: 700;
+      color: #00A65A;
+    }
+
+    .fs-status {
+      font-size: 40px;
+      font-weight: 900;
+      color: #00A65A;
+      margin: 30px 0;
+    }
+
+    .fs-benefits {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 80px auto;
+    }
+    .benefit-card {
+      background: white;
+      padding: 32px;
+      border-radius: 24px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+      transition: 0.4s;
+    }
+    .benefit-card:hover { transform: translateY(-10px); }
+    .benefit-card i {
+      font-size: 56px;
+      background: linear-gradient(135deg, #00A65A, #007041);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">EB</div><span>ElBank</span></a>
+      <div class="controls">
+        <button onclick="toggleTheme()" id="themeBtn">Moon</button>
+        <button onclick="toggleLang()" id="langBtn">РУ</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container fs-page">
+  <a href="index.html" class="back-link">← Башкы бет</a>
+  <h1 class="fs-title">FriendScore</h1>
+  <p class="fs-subtitle">Сиздин ишеним рейтингиңиз</p>
+
+  <!-- Большой анимированный круг -->
+  <div class="fs-main-circle">
+    <svg class="fs-svg">
+      <defs>
+        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#00A65A"/>
+          <stop offset="100%" stop-color="#00D27A"/>
+        </linearGradient>
+      </defs>
+      <circle class="fs-track" cx="190" cy="190" r="180"/>
+      <circle class="fs-progress" cx="190" cy="190" r="180"/>
+    </svg>
+    <div class="fs-score">96</div>
+    <div class="fs-label">/ 100</div>
+  </div>
+
+  <div class="fs-status">Мыкты ишеним!</div>
+  <p style="font-size:22px; opacity:0.9; max-width:700px; margin:0 auto 60px;">
+    Досторуңуз сизге ишенишет — биз сизге чоң лимит жана эң жакшы шарттар беребиз
+  </p>
+
+  <!-- Преимущества -->
+  <div class="fs-benefits">
+    <div class="benefit-card">
+      <i class="fas fa-bolt"></i>
+      <h3>Кредит лимити 300 000 сомго чейин</h3>
+      <p>0% 60 күн</p>
+    </div>
+    <div class="benefit-card">
+      <i class="fas fa-gift"></i>
+      <h3>5% кэшбэк дүкөндөрдө</h3>
+      <p>Ар бир сатып алууда</p>
+    </div>
+    <div class="benefit-card">
+      <i class="fas fa-shield-alt"></i>
+      <h3>Доско карыз — 0% комиссия</h3>
+      <p>Банк кепилдик берет</p>
+    </div>
+  </div>
+
+  <button style="margin-top:40px; padding:18px 50px; background:#00A65A; color:white; border:none; border-radius:50px; font-size:22px; cursor:pointer; box-shadow:0 15px 35px rgba(0,166,90,0.3);">
+    Досту чакыруу → +5 балл
+  </button>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+  // Анимация круга через 0.5 сек после загрузки
+  setTimeout(() => {
+    document.querySelector('.fs-progress').style.strokeDashoffset = "147"; // 96%
+  }, 500);
+</script>
+</body>
+</html>

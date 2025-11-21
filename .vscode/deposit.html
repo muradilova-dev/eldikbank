@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ElBank — Депозиты</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    .dep-page { margin-top: 120px; text-align: center; padding: 80px 0; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); }
+    .dep-title { font-size: 68px; font-weight: 900; color: #004B87; }
+    .dep-subtitle { font-size: 28px; opacity: 0.9; margin: 20px 0 80px; }
+
+    .dep-calculator {
+      max-width: 600px;
+      margin: 0 auto 100px;
+      background: white;
+      padding: 50px;
+      border-radius: 32px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+    }
+    .slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 16px;
+      border-radius: 50px;
+      background: #e0e7ff;
+      outline: none;
+      margin: 40px 0;
+    }
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: #00A65A;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,166,90,0.4);
+    }
+    .amount-big { font-size: 64px; font-weight: 900; color: #00A65A; margin: 20px 0; }
+    .income-big { font-size: 80px; font-weight: 900; color: #004B87; }
+
+    .dep-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .dep-card {
+      background: white;
+      border-radius: 28px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      transition: 0.4s;
+    }
+    .dep-card:hover { transform: translateY(-20px); }
+    .dep-rate { font-size: 72px; font-weight: 900; color: #00A65A; }
+    .dep-term { font-size: 28px; color: #004B87; margin: 16px 0; }
+  </style>
+</head>
+<body>
+
+<header><!-- твой хедер --></header>
+
+<div class="container dep-page">
+  <a href="index.html" class="back-link">← Башкы бет</a>
+  <h1 class="dep-title">Депозиты</h1>
+  <p class="dep-subtitle">16% чейин — эң жогорку пайыз Кыргызстанда</p>
+
+  <div class="dep-calculator">
+    <label style="font-size:24px;">Сумма ачуу</label>
+    <input type="range" min="50000" max="10000000" value="1000000" step="10000" class="slider" id="depAmount">
+    <div class="amount-big" id="displayAmount">1 000 000 сом</div>
+    <div style="font-size:28px; margin:30px 0;">Жылдык киреше:</div>
+    <div class="income-big" id="displayIncome">160 000 сом</div>
+    <button style="margin-top:40px; padding:20px 60px; background:#00A65A; color:white; border:none; border-radius:50px; font-size:26px; cursor:pointer;">
+      Ачуу →
+    </button>
+  </div>
+
+  <div class="dep-options">
+    <div class="dep-card">
+      <div class="dep-rate">14%</div>
+      <div class="dep-term">6 ай</div>
+      <p>Минималдуу 50 000 сом</p>
+    </div>
+    <div class="dep-card" style="border: 4px solid #00A65A;">
+      <div class="dep-rate">16%</div>
+      <div class="dep-term">12 ай</div>
+      <p style="color:#00A65A; font-weight:700;">Эң популярдуу</p>
+    </div>
+    <div class="dep-card">
+      <div class="dep-rate">15.5%</div>
+      <div class="dep-term">24 ай</div>
+      <p>Чоң сумма үчүн бонус</p>
+    </div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+document.getElementById('depAmount').addEventListener('input', function() {
+  const val = this.value;
+  document.getElementById('displayAmount').textContent = Number(val).toLocaleString() + ' сом';
+  document.getElementById('displayIncome').textContent = Math.round(val * 0.16).toLocaleString() + ' сом';
+});
+</script>
+</body>
+</html>
